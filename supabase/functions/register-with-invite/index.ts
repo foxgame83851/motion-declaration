@@ -85,7 +85,6 @@ Deno.serve(async (req: Request) => {
     reservationToken = crypto.randomUUID();
     const codeHash = await sha256(code);
     const { data: reservations, error: reserveError } = await admin
-      .schema("private")
       .rpc("reserve_invitation", {
         p_code_hash: codeHash,
         p_reservation_token: reservationToken,
@@ -133,7 +132,6 @@ Deno.serve(async (req: Request) => {
     if (profileError) throw profileError;
 
     const { data: completed, error: completeError } = await admin
-      .schema("private")
       .rpc("complete_invitation", {
         p_reservation_token: reservationToken,
         p_user_id: createdUserId,
