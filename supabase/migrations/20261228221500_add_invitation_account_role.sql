@@ -3,7 +3,7 @@ alter table public.access_codes
   add column account_role text not null default 'declarant'
   check (account_role in ('declarant', 'admin'));
 
-create or replace function public.reserve_invitation(
+drop function if exists public.reserve_invitation(text, uuid);\n\ncreate function public.reserve_invitation(
   p_code_hash text, p_reservation_token uuid
 )
 returns table (
