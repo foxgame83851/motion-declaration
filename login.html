@@ -1,4 +1,68 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b46"><title>Личный кабинет — Motion Project</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/style.css"></head>
-<body><header class="header"><div class="container header__inner"><a class="brand" href="index.html"><span class="brand__mark">МП</span><span><strong>Портал декларирования</strong><small>Нижегородская область · Motion Project</small></span></a><a class="back-link" href="index.html">← На главную</a></div></header>
-<main class="main"><div class="container simple-page"><div class="eyebrow"><span></span> ЛИЧНЫЙ КАБИНЕТ</div><h1>Вход в <em>систему</em></h1><p class="intro">Личный кабинет предназначен для заполнения и подачи деклараций.</p><div class="placeholder"><span class="placeholder__icon">⌑</span><strong>Авторизация готовится к запуску</strong><p>Вход по персональному приглашению станет доступен после подключения системы авторизации.</p></div><a class="return-link" href="index.html">Вернуться на главную</a></div></main><footer class="footer"><div class="container footer__inner"><span>© <span id="year">2026</span> MOTION PROJECT</span><span>ПОРТАЛ ДЕКЛАРИРОВАНИЯ</span></div></footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <title>Личный кабинет — Motion Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/supabase-config.js"></script>
+  <script type="module" src="assets/js/auth.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html"><span class="brand__mark">МП</span><span><strong>Портал декларирования</strong><small>Нижегородская область · Motion Project</small></span></a>
+      <a class="back-link" href="index.html">← На главную</a>
+    </div>
+  </header>
+  <main class="main">
+    <div class="container simple-page">
+      <div class="eyebrow"><span></span> ЛИЧНЫЙ КАБИНЕТ</div>
+      <h1>Вход в <em>систему</em></h1>
+      <p class="intro">Доступ к личному кабинету предоставляется участникам проекта по персональному приглашению.</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="Авторизация">
+        <button class="auth-tab is-active" type="button" data-auth-panel="login">Войти</button>
+        <button class="auth-tab" type="button" data-auth-panel="register">Регистрация</button>
+      </div>
+
+      <section class="auth-card" id="login-panel">
+        <h2>Вход в личный кабинет</h2>
+        <form id="login-form" class="auth-form">
+          <label for="login-email">Электронная почта</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+          <label for="login-password">Пароль</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Ваш пароль" required>
+          <button class="button" type="submit">Войти</button>
+        </form>
+        <p class="auth-hint">Если у вас ещё нет аккаунта, выберите вкладку «Регистрация» и используйте персональный код приглашения.</p>
+      </section>
+
+      <section class="auth-card" id="register-panel" hidden>
+        <h2>Создание аккаунта</h2>
+        <form id="register-form" class="auth-form">
+          <label for="invite-code">Персональный код приглашения</label>
+          <input id="invite-code" name="invite_code" type="text" autocomplete="off" placeholder="Введите код из приглашения" minlength="8" maxlength="64" required>
+          <label for="register-email">Электронная почта</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <label for="register-password">Придумайте пароль</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Не менее 10 символов" required>
+          <label for="register-password-confirmation">Повторите пароль</label>
+          <input id="register-password-confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Повторите пароль" required>
+          <button class="button" type="submit">Создать аккаунт</button>
+        </form>
+        <p class="auth-hint">Код приглашения одноразовый и имеет ограниченный срок действия. ФИО и должность будут взяты из приглашения.</p>
+      </section>
+      <p id="auth-message" class="form-message" role="status" aria-live="polite"></p>
+      <p class="notice"><span>i</span> Сайт создан для ролевого проекта Motion Project. Не используйте реальные персональные или финансовые данные.</p>
+      <a class="return-link" href="index.html">Вернуться на главную</a>
+    </div>
+  </main>
+  <footer class="footer"><div class="container footer__inner"><span>© <span id="year">2026</span> MOTION PROJECT</span><span>ПОРТАЛ ДЕКЛАРИРОВАНИЯ</span></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
