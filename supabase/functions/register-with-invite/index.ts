@@ -96,7 +96,7 @@ Deno.serve(async (req: Request) => {
     });
 
     if (createError || !userResult.user) {
-      await admin.schema("private").rpc("release_invitation", {
+      await admin.rpc("release_invitation", {
         p_reservation_token: reservationToken,
       });
       reservationToken = null;
@@ -137,7 +137,7 @@ Deno.serve(async (req: Request) => {
     });
   } catch (error) {
     if (admin && reservationToken) {
-      await admin.schema("private").rpc("release_invitation", {
+      await admin.rpc("release_invitation", {
         p_reservation_token: reservationToken,
       });
     }
