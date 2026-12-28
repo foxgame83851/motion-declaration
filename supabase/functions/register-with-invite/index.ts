@@ -71,6 +71,17 @@ Deno.serve(async (req: Request) => {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
+    const forwardedIp = req.headers.get("cf-connecting-ip")
+      ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+      ?? "unknown";
+    const { data: allowed, error: rateLimitError } = await admin.rpc("consume_registration_attempt", {
+      p_ip_hash: await sha256(forwardedIp),
+    });
+    if (rateLimitError) throw rateLimitError;
+    if (allowed !== true) return jsonResponse(429, {
+      error: "Слишком много попыток. Подождите 15 минут и попробуйте снова.",
+    });
+
     reservationToken = crypto.randomUUID();
     const codeHash = await sha256(code);
     const { data: reservations, error: reserveError } = await admin
@@ -93,6 +104,7 @@ Deno.serve(async (req: Request) => {
       password,
       email_confirm: true,
       user_metadata: { full_name: invitation.full_name },
+      app_metadata: { invitation_verified: true },
     });
 
     if (createError || !userResult.user) {
