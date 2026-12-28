@@ -1,0 +1,7 @@
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
+const c=window.MOTION_SUPABASE_CONFIG;const s=createClient(c.url,c.publishableKey);
+const list=document.querySelector("#registry-list");
+const {data,error}=await s.from("public_registry").select("declarant_name,authority_name,position_title,municipality,reporting_year,status,submitted_at").order("reporting_year",{ascending:false}).order("submitted_at",{ascending:false});
+if(error){list.textContent="Не удалось загрузить реестр.";console.error(error);}
+else if(!data?.length){list.innerHTML='<section class="placeholder"><strong>Опубликованных деклараций пока нет</strong><p>После проверки и принятия администратором сведения появятся здесь.</p></section>';}
+else for(const item of data){const card=document.createElement("article");card.className="registry-item";const title=document.createElement("h2");title.textContent=item.declarant_name;const p1=document.createElement("p");p1.textContent=item.position_title;const p2=document.createElement("p");p2.textContent=[item.authority_name,item.municipality].filter(Boolean).join(" · ");const p3=document.createElement("p");p3.textContent="Отчётный год: "+item.reporting_year+" · Статус: принята";card.append(title,p1,p2,p3);list.append(card);}
