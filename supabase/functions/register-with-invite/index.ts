@@ -124,7 +124,7 @@ Deno.serve(async (req: Request) => {
     const { error: profileError } = await admin.from("profiles").upsert({
       id: createdUserId,
       full_name: invitation.full_name,
-      role: "declarant",
+      role: invitation.account_role,
       authority_id: invitation.authority_id,
       position_title: invitation.position_title,
       municipality: invitation.municipality,
